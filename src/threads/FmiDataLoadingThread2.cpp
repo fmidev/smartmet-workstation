@@ -12,6 +12,7 @@
 #include "NFmiInfoOrganizer.h"
 #include "NFmiFileSystem.h"
 #include "CtrlViewFunctions.h"
+#include "NFmiOnceLoadedDataFiles.h"
 
 // MSVC++ 2010 Beta 2 kääntäjä ei käännä ellei tämä ole muiden headereiden perässä
 #include "afxmt.h"
@@ -58,6 +59,15 @@ namespace
 	// Eli jos tämä on false (SmartMetin normi moodi), ei tälläisi poistettuja datoja edes yritetä lukea.
 	// Jos true, kaikkia datoja yritetään lukea.
 	bool gIsInCaseStudyMode = false;
+	// Here is kept book of the local data files that couldn't be read (corrupted, etc.), so that the same
+	// problematic files are not tried to read over and over again. Key is file-filter + file name + file time stamp,
+	// so if the file is replaced with a new version, it will be tried to read again.
+	NFmiOnceLoadedDataFiles gBadLocalDataFiles;
+
+	std::string MakeLocalDataFileKey(const std::string& fileFilter, const std::string& fileName, time_t fileTimeStamp)
+	{
+		return fileFilter + "|" + fileName + "|" + std::to_string(fileTimeStamp);
+	}
 }
 
 // Tätä initialisointi funktiota pitää kutsua ennen kuin itse threadi käynnistetään MainFramesta. 
@@ -261,6 +271,15 @@ static int ReadData(NFmiHelpDataInfo &theDataInfo, const NFmiHelpDataInfoSystem 
 		time_t timeStamp = 0;
 		time_t latestTimeStamp = theDataInfo.LatestFileTimeStamp();
 		string latestFileName;
+		// If newest file is known to be unreadable, don't try to read it again
+		std::string foundFileName;
+		time_t foundTimeStamp = NFmiFileSystem::FindFile(fileFilter, true, &foundFileName);
+		const std::string badFileKey = ::MakeLocalDataFileKey(fileFilter, foundFileName, foundTimeStamp);
+		if(foundTimeStamp > latestTimeStamp && gBadLocalDataFiles.hasFileBeenMarked(badFileKey))
+		{
+			theDataInfo.LatestFileTimeStamp(foundTimeStamp);
+			return 2;
+		}
 		try
 		{
 			std::unique_ptr<NFmiQueryData> data = ::ReadLatestAcceptableDataWithFileFilterAfterTimeStamp(fileFilter, latestTimeStamp, latestFileName, timeStamp);
@@ -297,6 +316,9 @@ static int ReadData(NFmiHelpDataInfo &theDataInfo, const NFmiHelpDataInfoSystem 
             // Datatiedostoa ei haluta siirtää pois viallisena error-hakemistoon, eikä siitä haluta raportoida minuutin
             // välein eli laitetaan viallisen tiedoston timestamp talteen.
             theDataInfo.LatestFileTimeStamp(timeStamp);
+            // Mark the file as problematic, so it is not tried to read again (unless it is replaced with a new version)
+            if(foundTimeStamp > 0)
+                gBadLocalDataFiles.markFile(badFileKey);
         }
 	}
 	return status;
