@@ -144,7 +144,7 @@ class NFmiStationViewHandler : public NFmiCtrlView
 	bool MouseMoveBrushAction(const NFmiPoint &thePlace);
 	bool MouseDragZooming(const NFmiPoint &thePlace);
 	bool ShowWarningMessages(void);
-	std::string ComposeWarningMessageToolTipText(void);
+	std::string ComposeWarningMessageToolTipText(bool addSeparator);
 	std::string ComposeSilamLocationsToolTipText(void);
 	std::string ComposeMapLayerToolTipText(bool beforeDataIsDrawnCase);
 	void DrawMouseCursorHelperCrossHair(void);

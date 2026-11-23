@@ -4434,7 +4434,7 @@ std::string NFmiStationViewHandler::ComposeToolTipText(const NFmiPoint& theRelat
 			// Otetaan viimeisin rivinvaihto pois, tulevat tekstinlisäys funktiot lisäävät tavittaessa alkuun rivinvaihdon
 			str.pop_back();
 		}
-		str += ComposeWarningMessageToolTipText();
+		str += ComposeWarningMessageToolTipText(itsViewList->NumberOfItems() > 0);
 		str += ComposeSilamLocationsToolTipText();
 		// Lopuksi vielä mahdollinen kartta overlay layer teksti
 		str += ComposeMapLayerToolTipText(false);
@@ -4510,12 +4510,14 @@ static std::string MakeMessageHeader(std::string&& typeName)
     return message;
 }
 
-static std::string GetFinalWarningMessageForTooltip(const HakeMessage::HakeMsg &hakeMessage)
+static std::string GetFinalWarningMessageForTooltip(const HakeMessage::HakeMsg &hakeMessage, bool addSeparator)
 {
     if(!(hakeMessage == HakeMessage::HakeMsg::unInitialized))
     {
         std::string message;
-        message += "<hr color=red>";
+        // Separator is needed only if there is some other data text above this message text
+        if(addSeparator)
+            message += "\n<hr color=red>\n";
         message += ::MakeMessageHeader("Hake");
         message += ::HakeToolTipText(hakeMessage);
         return message;
@@ -4525,7 +4527,7 @@ static std::string GetFinalWarningMessageForTooltip(const HakeMessage::HakeMsg &
 
 #endif // DISABLE_CPPRESTSDK
 
-std::string NFmiStationViewHandler::ComposeWarningMessageToolTipText(void)
+std::string NFmiStationViewHandler::ComposeWarningMessageToolTipText(bool addSeparator)
 {
 #ifndef DISABLE_CPPRESTSDK
     if(ShowWarningMessages())
@@ -4536,7 +4538,7 @@ std::string NFmiStationViewHandler::ComposeWarningMessageToolTipText(void)
         HakeMessage::HakeMsg hakeMessage = HakeMessage::HakeMsg::unInitialized;
         GetMinimumDistanceMessage(itsShownHakeMessages, wantedLocation, hakeMessage, minDistHake);
         
-        return ::GetFinalWarningMessageForTooltip(hakeMessage);
+        return ::GetFinalWarningMessageForTooltip(hakeMessage, addSeparator);
 	}
 #endif // DISABLE_CPPRESTSDK
 	return "";
