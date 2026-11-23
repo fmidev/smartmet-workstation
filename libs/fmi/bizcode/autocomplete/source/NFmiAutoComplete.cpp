@@ -194,7 +194,7 @@ std::wstring NFmiAutoComplete::GetAutoCompleteRespond(NFmiQ2Client &theHttpClien
 
 			wantedParams += "pattern=";
 			std::string utf8Word = fromLocaleStringToUtf8(theWord);
-			wantedParams += utf8Word;
+			wantedParams += NFmiStringTools::UrlEncode(utf8Word); // Non-ascii chars (e.g. a-umlaut) must be percent-encoded in url, otherwise stricter servers reject the request
 
 			std::string narrowResultStr;
 			wantedUrlStr = itsBaseUrl + "?" + wantedParams;
