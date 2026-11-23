@@ -459,8 +459,6 @@ public:
 		void HeaderColumnWidthsInPixels(const std::vector<int> &theValues) {itsHeaderColumnWidthsInPixels = theValues;}
         bool ShowHakeMessages() const { return fShowHakeMessages; }
         void ShowHakeMessages(bool newValue) { fShowHakeMessages = newValue; }
-        bool ShowKaHaMessages() const { return fShowKaHaMessages; }
-        void ShowKaHaMessages(bool newValue) { fShowKaHaMessages = newValue; }
         int MinimumTimeRangeForWarningsOnMapViewsInMinutes() const { return itsMinimumTimeRangeForWarningsOnMapViewsInMinutes; }
         void MinimumTimeRangeForWarningsOnMapViewsInMinutes(int newValue) { itsMinimumTimeRangeForWarningsOnMapViewsInMinutes = newValue; }
 
@@ -475,8 +473,6 @@ public:
         std::vector<int> itsHeaderColumnWidthsInPixels;
         // Checkbox setting for HAKE messages in the dialog
         bool fShowHakeMessages;
-        // Checkbox setting for KaHa messages in the dialog
-        bool fShowKaHaMessages;
         // See the explanation of the corresponding member data in NFmiApplicationWinRegistry.h.
         int itsMinimumTimeRangeForWarningsOnMapViewsInMinutes;
 	};

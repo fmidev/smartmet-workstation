@@ -235,7 +235,6 @@
 #define IDC_CHECK_OPTIONS_Q2SERVER_LOG  1431
 #define IDC_CHECK_SHOW_V                1431
 #define IDC_CHECK_SHOW_HAKE_MESSAGES2   1431
-#define IDC_CHECK_SHOW_KAHA_MESSAGES    1431
 #define IDC_CHECK_SHOW_WW               1432
 #define IDC_CHECK_SHOW_H                1433
 #define IDC_CHECK_SHOW_CL               1434

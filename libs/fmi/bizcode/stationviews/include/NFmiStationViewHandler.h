@@ -120,9 +120,8 @@ class NFmiStationViewHandler : public NFmiCtrlView
 	NFmiRect CalcSymbolRelativeRect(const NFmiPoint &theLatlon, Gdiplus::Bitmap *theImage, double theSizeFactor = 1.0);
 	void DrawWarningIcon(const NFmiPoint &theLatlon, Gdiplus::Bitmap *theImage, float theAlpha, double theSizeFactor = 1.0);
 #ifndef DISABLE_CPPRESTSDK
-    void DrawWantedWarningIcon(const HakeMessage::HakeMsg &theWarningMessage, bool isHakeMessage);
+    void DrawWantedWarningIcon(const HakeMessage::HakeMsg &theWarningMessage);
     void DrawHakeMessageIcon(const HakeMessage::HakeMsg &theWarningMessage, const NFmiPoint &latlon);
-    void DrawKaHaMessageIcon(const HakeMessage::HakeMsg &theWarningMessage, const NFmiPoint &latlon);
 #endif // DISABLE_CPPRESTSDK
 
 	void InitializeWarningSymbolFiles(void);
@@ -193,7 +192,7 @@ class NFmiStationViewHandler : public NFmiCtrlView
     int CalcUsedCacheRowIndex() const;
     void GetShownMessages();
 #ifndef DISABLE_CPPRESTSDK
-    void ShowWarningMessages(const std::vector<HakeMessage::HakeMsg> &messages, bool isHakeMessage);
+    void ShowWarningMessages(const std::vector<HakeMessage::HakeMsg> &messages);
     void GetMinimumDistanceMessage(const std::vector<HakeMessage::HakeMsg> &messages, const NFmiLocation &wantedLocation, HakeMessage::HakeMsg &minimumDistanceMessage, double &minimumDistance);
 #endif // DISABLE_CPPRESTSDK
     void TraceLogValidTimeAndAbsoluteRow();
@@ -255,7 +254,6 @@ class NFmiStationViewHandler : public NFmiCtrlView
 
 #ifndef DISABLE_CPPRESTSDK
     std::vector<HakeMessage::HakeMsg> itsShownHakeMessages;
-    std::vector<HakeMessage::KahaMsg> itsShownKaHaMessages;
 #endif // DISABLE_CPPRESTSDK
 };
 

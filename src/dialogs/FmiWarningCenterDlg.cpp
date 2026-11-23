@@ -139,7 +139,6 @@ CFmiWarningCenterDlg::CFmiWarningCenterDlg(SmartMetDocumentInterface *smartMetDo
 ,itsHeaders()
 ,fShowAllMessages(FALSE)
 , fShowHakeMessages(FALSE)
-, fShowKaHaMessages(FALSE)
 , itsMinimumTimeRangeForWarningsOnMapViewsInMinutes(0)
 {
 }
@@ -155,7 +154,6 @@ void CFmiWarningCenterDlg::DoDataExchange(CDataExchange* pDX)
     DDX_Text(pDX, IDC_STATIC_TIME_STR, itsTimeStrU_);
 	DDX_Check(pDX, IDC_CHECK_SHOW_ALL_MESSAGES, fShowAllMessages);
     DDX_Check(pDX, IDC_CHECK_SHOW_HAKE_MESSAGES, fShowHakeMessages);
-    DDX_Check(pDX, IDC_CHECK_SHOW_KAHA_MESSAGES, fShowKaHaMessages);
     DDX_Text(pDX, IDC_EDIT_MINIMUM_TIME_STEP_IN_MINUTES, itsMinimumTimeRangeForWarningsOnMapViewsInMinutes);
 }
 
@@ -172,7 +170,6 @@ BEGIN_MESSAGE_MAP(CFmiWarningCenterDlg, CDialog)
 	ON_BN_CLICKED(IDC_CHECK_SHOW_ALL_MESSAGES, OnBnClickedCheckShowAllMessages)
 	ON_BN_CLICKED(IDC_BUTTON_WARNING_CENTER_REFRESH_MESSAGES, OnBnClickedButtonWarningCenterRefreshMessages)
     ON_BN_CLICKED(IDC_CHECK_SHOW_HAKE_MESSAGES, &CFmiWarningCenterDlg::OnBnClickedCheckShowHakeMessages)
-    ON_BN_CLICKED(IDC_CHECK_SHOW_KAHA_MESSAGES, &CFmiWarningCenterDlg::OnBnClickedCheckShowKahaMessages)
     ON_EN_CHANGE(IDC_EDIT_MINIMUM_TIME_STEP_IN_MINUTES, &CFmiWarningCenterDlg::OnEnChangeEditMinimumTimeStepInMinutes)
 END_MESSAGE_MAP()
 
@@ -194,7 +191,6 @@ BOOL CFmiWarningCenterDlg::OnInitDialog()
     fShowAllMessages = itsSmartMetDocumentInterface->WarningCenterSystem().getLegacyData().ShowAllMessages();
 #endif // DISABLE_CPPRESTSDK
     fShowHakeMessages = applicationWinRegistry.ShowHakeMessages();
-    fShowKaHaMessages = applicationWinRegistry.ShowKaHaMessages();
     itsMinimumTimeRangeForWarningsOnMapViewsInMinutes = applicationWinRegistry.MinimumTimeRangeForWarningsOnMapViewsInMinutes();
     itsGridCtrl.SetDocument(itsSmartMetDocumentInterface);
 	itsGridCtrl.MoveWindow(CalcClientArea(), FALSE);
@@ -382,14 +378,13 @@ static void SetHeaders(NFmiWarningCenterGridCtrl &theGridCtrl, const std::vector
 
 int CFmiWarningCenterDlg::CountShownMessages(void)
 {
-	return static_cast<int>(itsShownHakeMessages.size() + itsShownKaHaMessages.size());
+	return static_cast<int>(itsShownHakeMessages.size());
 }
 
 void CFmiWarningCenterDlg::GetShownMessages()
 {
 #ifndef DISABLE_CPPRESTSDK
     itsShownHakeMessages.clear();
-    itsShownKaHaMessages.clear();
 
     boost::shared_ptr<NFmiArea> zoomedArea = itsSmartMetDocumentInterface->MapViewDescTop(itsMapViewDescTopIndex)->MapHandler()->Area();
     int timeStepForMessagesInMinutes = itsSmartMetDocumentInterface->GetTimeRangeForWarningMessagesOnMapViewInMinutes();
@@ -398,8 +393,6 @@ void CFmiWarningCenterDlg::GetShownMessages()
     auto &warningCenterSystem = itsSmartMetDocumentInterface->WarningCenterSystem();
     if(fShowHakeMessages)
         itsShownHakeMessages = warningCenterSystem.getHakeMessages(startTime, mapTime, *zoomedArea);
-    if(fShowKaHaMessages)
-        itsShownKaHaMessages = warningCenterSystem.getKahaMessages(startTime, mapTime, *zoomedArea);
 #endif // DISABLE_CPPRESTSDK
 }
 
@@ -457,9 +450,8 @@ static void SetGridCell(NFmiWarningCenterGridCtrl &theGridCtrl, int row, int col
 }
 
 static const COLORREF gHakeMessageBkColor = RGB(255, 255, 255);
-static const COLORREF gKaHaMessageBkColor = RGB(245, 245, 255);
 
-static void SetGridRow(FmiLanguage language, const HakeMessage::HakeMsg &theMessage, NFmiWarningCenterGridCtrl &theGridCtrl, const WarningCenterHeaderParInfo &theHeaderParInfo, int row, int column, const NFmiPoint &theLoc, const NFmiMetTime & /* theTime */, bool isHakeMessage)
+static void SetGridRow(FmiLanguage language, const HakeMessage::HakeMsg &theMessage, NFmiWarningCenterGridCtrl &theGridCtrl, const WarningCenterHeaderParInfo &theHeaderParInfo, int row, int column, const NFmiPoint &theLoc, const NFmiMetTime & /* theTime */)
 {
     switch(theHeaderParInfo.itsColumnFunction)
     {
@@ -507,26 +499,21 @@ static void SetGridRow(FmiLanguage language, const HakeMessage::HakeMsg &theMess
         break;
     }
 
-    // Set backgroung colors following:
-    // if isHakeMessage == true  => bkcolor white
-    // else  => bkcolor light blue
+    // Set background color
     if(column != 0) // column 0 on s‰‰detty fixediksi, ja sille m‰‰r‰t‰‰n v‰ritys toisaalla
     {
-        if(isHakeMessage)
-            theGridCtrl.SetItemBkColour(row, column, gHakeMessageBkColor);
-        else
-            theGridCtrl.SetItemBkColour(row, column, gKaHaMessageBkColor);
+        theGridCtrl.SetItemBkColour(row, column, gHakeMessageBkColor);
     }
 }
 
-void CFmiWarningCenterDlg::FillGridWithWarningMessages(const std::vector<HakeMessage::HakeMsg> &messages, bool isHakeMessage, bool &fFirstTime, const NFmiMetTime &theTime, int &currentRowCounter)
+void CFmiWarningCenterDlg::FillGridWithWarningMessages(const std::vector<HakeMessage::HakeMsg> &messages, bool &fFirstTime, const NFmiMetTime &theTime, int &currentRowCounter)
 {
     int columnCount = static_cast<int>(itsHeaders.size());
     for(const auto &message : messages)
     {
         for(int i = 0; i < columnCount; i++)
         {
-            SetGridRow(itsSmartMetDocumentInterface->Language(), message, itsGridCtrl, itsHeaders[i], currentRowCounter, i, message.LatlonPoint(), theTime, isHakeMessage);
+            SetGridRow(itsSmartMetDocumentInterface->Language(), message, itsGridCtrl, itsHeaders[i], currentRowCounter, i, message.LatlonPoint(), theTime);
         }
         currentRowCounter++;
     }
@@ -538,8 +525,7 @@ void CFmiWarningCenterDlg::FillGridWithWarningMessages(bool &fFirstTime, int the
 	SetHeaders(itsGridCtrl, itsHeaders, totalMessageCount + theFixedRowCount, fFirstTime, theFixedRowCount, theFixedColumnCount);
 
     int currentRowCounter = theFixedRowCount;
-    FillGridWithWarningMessages(itsShownHakeMessages, true, fFirstTime, theTime, currentRowCounter);
-    FillGridWithWarningMessages(itsShownKaHaMessages, false, fFirstTime, theTime, currentRowCounter);
+    FillGridWithWarningMessages(itsShownHakeMessages, fFirstTime, theTime, currentRowCounter);
 }
 
 void CFmiWarningCenterDlg::OnBnClickedCheckShowAllMessages()
@@ -589,14 +575,6 @@ void CFmiWarningCenterDlg::OnBnClickedCheckShowHakeMessages()
 }
 
 
-void CFmiWarningCenterDlg::OnBnClickedCheckShowKahaMessages()
-{
-    UpdateData(TRUE);
-    itsSmartMetDocumentInterface->ApplicationWinRegistry().ShowKaHaMessages(fShowKaHaMessages == TRUE);
-    Update();
-    ForceMainMapViewUpdate(__FUNCTION__);
-}
-
 void CFmiWarningCenterDlg::ForceMainMapViewUpdate(const std::string &reasonForUpdate)
 {
     // Make main map view dirty and force update on it
@@ -609,7 +587,6 @@ void CFmiWarningCenterDlg::LoadViewMacroSettingsFromDocument()
 {
     auto &applicationWinRegistry = itsSmartMetDocumentInterface->ApplicationWinRegistry();
     fShowHakeMessages = applicationWinRegistry.ShowHakeMessages();
-    fShowKaHaMessages = applicationWinRegistry.ShowKaHaMessages();
     itsMinimumTimeRangeForWarningsOnMapViewsInMinutes = applicationWinRegistry.MinimumTimeRangeForWarningsOnMapViewsInMinutes();
 
     UpdateData(FALSE);

@@ -1072,7 +1072,6 @@ NFmiViewSettingMacro::WarningCenterView::WarningCenterView()
 ,itsViewStatus()
 ,itsWarningCenterSystem()
 ,fShowHakeMessages(true)
-,fShowKaHaMessages(false)
 ,itsMinimumTimeRangeForWarningsOnMapViewsInMinutes(0)
 {
 }
@@ -1102,8 +1101,9 @@ void NFmiViewSettingMacro::WarningCenterView::Write(std::ostream& os) const
 
     // FShowHakeMessages is the 1st new 'double' value
     extraData.Add(static_cast<double>(fShowHakeMessages));
-    // FShowKaHaMessages is the 2nd new 'double' value
-    extraData.Add(static_cast<double>(fShowKaHaMessages));
+    // The 2nd new 'double' value was used for discontinued KaHa messages setting. It is still stored as 0 so that
+    // older versions can read the file and the positions of the following values stay the same.
+    extraData.Add(0.);
     // ItsMinimumTimeRangeForWarningsOnMapViewsInMinutes is the 3rd new 'double' value
     extraData.Add(static_cast<double>(itsMinimumTimeRangeForWarningsOnMapViewsInMinutes));
 
@@ -1141,9 +1141,7 @@ void NFmiViewSettingMacro::WarningCenterView::Read(std::istream& is)
     fShowHakeMessages = true;
     if(extraData.itsDoubleValues.size() >= 1)
         fShowHakeMessages = (extraData.itsDoubleValues[0] == 0) ? false : true;
-    fShowKaHaMessages = false;
-    if(extraData.itsDoubleValues.size() >= 2)
-        fShowKaHaMessages = (extraData.itsDoubleValues[1] == 0) ? false : true;
+    // extraData.itsDoubleValues[1] was used for discontinued KaHa messages setting and is ignored now
     itsMinimumTimeRangeForWarningsOnMapViewsInMinutes = 0;
     if(extraData.itsDoubleValues.size() >= 3)
         itsMinimumTimeRangeForWarningsOnMapViewsInMinutes = static_cast<int>(extraData.itsDoubleValues[2]);

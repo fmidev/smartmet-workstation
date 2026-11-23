@@ -61,7 +61,7 @@ namespace HakeLegacySupport
         std::vector<WarningSymbolInfo> itsSymbolInfos; // miten eri haly-kategorioiden symbolit laitetaan kartalle/taulukkoon
         WarningSymbolInfo itsDefaultSymbolInfo; // jos halutaan katsoa kaikkia mahdollisia vatoituksia, käytetään silloin piirrossta näitä asetuksia
         bool fIsHidden; // jos toiminto on piilotettu konfiguraatioilla, laitetaan palauttamaan negatiivista timesteppiä, että SmartMet
-        std::vector<MessageTypeInfo> itsMessageTypeInfos; // Tähän laitetaan tiedot kaikista käytössä olleista Hake + Kaha tyyppisistä sanomista (mm. on/off tieto)
+        std::vector<MessageTypeInfo> itsMessageTypeInfos; // Tähän laitetaan tiedot kaikista käytössä olleista Hake tyyppisistä sanomista (mm. on/off tieto)
 
         std::string itsBaseNamespace; // konffien pohja namespace, esim. "SmartMet::HakeMessages::"
     };

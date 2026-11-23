@@ -2,7 +2,6 @@
 #include "HakeMessage/HakeMsg.h"
 #include "HakeMessage/XmlHakeParser.h"
 #include "HakeMessage/JsonHakeParser.h"
-#include "HakeMessage/JsonKahaParser.h"
 
 #include "xmlliteutils/UtfConverter.h"
 
@@ -38,10 +37,4 @@ namespace HakeMessage
         return jsonMessage;
     }
 
-   HakeMsg MsgParser::parseJsonToKahaMessage(const std::string &jsonString)
-    {
-        auto jsonMessage = JsonKahaParser::parseKaha(UtfConverter::ConvertUtf_8ToString(jsonString));
-        throwExceptionIfMissingRequiredFields(jsonMessage);
-        return jsonMessage;
-    }
 }

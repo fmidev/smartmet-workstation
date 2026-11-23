@@ -160,10 +160,7 @@ static CString MakeMessageTypeInfoString(const HakeLegacySupport::MessageTypeInf
     str += messageTypeInfo.messageCategoryName();
     str += ")";
     str += "   [";
-    if(messageTypeInfo.messageType() == HakeLegacySupport::kHakeMessage)
-        str += "Hake";
-    else
-        str += "KaHa";
+    str += "Hake";
     str += "]";
 
     return CString(CA2T(str.c_str()));

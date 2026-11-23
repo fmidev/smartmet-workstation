@@ -3817,7 +3817,6 @@ void AddHelpDataToParamSelectionPopup(const MenuCreationSettings &theMenuSetting
     AddProducerDataToParamSelectionPopup(theMenuSettings, menuList, 101); // 101 = kriging-datan tuottaja numero
 	AddFirstOfDataTypeToParamSelectionPopup(theMenuSettings, menuList, NFmiInfoData::kStationary, ""); // kun annetaan tyhj‰ dictionary -stringi, k‰ytet‰‰n tuottaja nimea menu otsikossa
 	AddProducerDataToParamSelectionPopup(theMenuSettings, menuList, kFmiHakeMessages); // hake-sanoma (h‰lytyskeskus) dataa
-	AddProducerDataToParamSelectionPopup(theMenuSettings, menuList, kFmiKaHaMessages); // kaha-sanoma (kansalaishavainto) dataa
 
 	if(theMenuSettings.fDoMapMenu && ConceptualModelData().Use()) // jos k‰siteanalyysi systeemi k‰ytˆss‰, lis‰t‰‰n sen lis‰‰mismahdollisuus popup-valikkoon
 	{
@@ -6855,7 +6854,6 @@ bool InitCPManagerSet(void)
 		view.WarningCenterSystem(itsWarningCenterSystem.getLegacyData());
 #endif // DISABLE_CPPRESTSDK
         view.ShowHakeMessages(ApplicationWinRegistry().ShowHakeMessages());
-        view.ShowKaHaMessages(ApplicationWinRegistry().ShowKaHaMessages());
         view.MinimumTimeRangeForWarningsOnMapViewsInMinutes(ApplicationWinRegistry().MinimumTimeRangeForWarningsOnMapViewsInMinutes());
 	}
 
@@ -7060,7 +7058,6 @@ bool InitCPManagerSet(void)
 		itsWarningCenterSystem.getLegacyData().Init(view.WarningCenterSystem());
 #endif // DISABLE_CPPRESTSDK
         ApplicationWinRegistry().ShowHakeMessages(view.ShowHakeMessages());
-        ApplicationWinRegistry().ShowKaHaMessages(view.ShowKaHaMessages());
         ApplicationWinRegistry().MinimumTimeRangeForWarningsOnMapViewsInMinutes(view.MinimumTimeRangeForWarningsOnMapViewsInMinutes());
     }
 
@@ -8779,7 +8776,7 @@ void AddToCrossSectionPopupMenu(NFmiMenuItemList *thePopupMenu, NFmiDrawParamLis
 		InfoOrganizer()->ClearDynamicHelpData(false); // tuhoa kaikki olemassa olevat dynaamiset help-datat (ei edit-data tai sen kopiota ,eik‰ staattisia helpdatoja kuten topografia ja fraktiilit)
 		HelpDataInfoSystem()->ResetAllDynamicDataTimeStamps(); // merkit‰‰n kaikkien dynaamisten help datojen aikaleimaksi -1, eli ei ole luettu ollenkaan
 		SatelliteImageCacheSystem().ResetImages();
-		// T‰nne pit‰isi lis‰t‰ muidenkin datojen uudelleen lataus, kuten kaikki Wms jutut, CAP, Hake, KaHa, muita?
+		// T‰nne pit‰isi lis‰t‰ muidenkin datojen uudelleen lataus, kuten kaikki Wms jutut, CAP, Hake, muita?
 		DoSmartMetRefreshActions("Reloading all the dynamic data (CTRL+SHIFT+F5)", false);
 		// T‰m‰n j‰lkeen pit‰‰ laittaa datan luku threadi heti p‰‰lle ylemm‰ll‰ tasolla eli CSmartMetDoc-luokassa, mist‰ t‰t‰ metodia on kutsuttukkin.
 	}
@@ -10676,12 +10673,11 @@ void AddToCrossSectionPopupMenu(NFmiMenuItemList *thePopupMenu, NFmiDrawParamLis
         }
     }
 
-    // Tarkistetaan onko tehty uutta Hake/Kaha sanoma pohjaista queryDataa ja laitetaan se infoOrganizeriin
+    // Tarkistetaan onko tehty uutta Hake sanoma pohjaista queryDataa ja laitetaan se infoOrganizeriin
     void CheckForNewWarningMessageData()
     {
 #ifndef DISABLE_CPPRESTSDK
         AddMessageBasedData(itsWarningCenterSystem.getHakeQueryData(), "Hake Messages", "Hake Messages"); // "New warning center message data");
-        AddMessageBasedData(itsWarningCenterSystem.getKahaQueryData(), "KaHa Messages", "KaHa Messages"); // "New Kansalais Havainto message data");
 #endif // DISABLE_CPPRESTSDK
     }
 
