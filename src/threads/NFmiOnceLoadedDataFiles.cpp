@@ -24,6 +24,20 @@ bool NFmiOnceLoadedDataFiles::checkIfFileHasBeenLoadedEarlier(NFmiCachedDataFile
         return true;
 }
 
+bool NFmiOnceLoadedDataFiles::hasFileBeenMarked(const std::string& fileKey)
+{
+    doClearanceChecks();
+
+    std::lock_guard<std::mutex> lock(onceLoadedFilePathsOnServerMutex_);
+    return onceLoadedFilePathsOnServer_.find(fileKey) != onceLoadedFilePathsOnServer_.end();
+}
+
+void NFmiOnceLoadedDataFiles::markFile(const std::string& fileKey)
+{
+    std::lock_guard<std::mutex> lock(onceLoadedFilePathsOnServerMutex_);
+    onceLoadedFilePathsOnServer_.insert(fileKey);
+}
+
 void NFmiOnceLoadedDataFiles::doClearanceChecks()
 {
     if(onceLoadedFilePathsOnServerTimer_.elapsedTimeInSeconds() > gResetIntervalInSeconds)

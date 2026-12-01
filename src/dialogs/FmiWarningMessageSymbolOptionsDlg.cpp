@@ -50,7 +50,6 @@ BOOL CFmiWarningMessageSymbolOptionsDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
     itsMessageTypeSelector.InsertString(0, _TEXT("Hake"));
-    itsMessageTypeSelector.InsertString(1, _TEXT("KaHa"));
 
     InitializeFromMessageTypeInfo(itsOriginalMessageTypeInfoReference);
 
@@ -64,10 +63,7 @@ void CFmiWarningMessageSymbolOptionsDlg::InitializeFromMessageTypeInfo(HakeLegac
     fMessageTypeInfoShow = theMessageTypeInfo.show();
     itsMessageTypeInfoCategoryId = theMessageTypeInfo.messageCategory();
     itsMessageTypeInfoCategoryDescription = CA2T(theMessageTypeInfo.messageCategoryName().c_str());
-    if(theMessageTypeInfo.messageType() == HakeLegacySupport::kKahaMessage)
-        itsMessageTypeSelector.SetCurSel(1);
-    else
-        itsMessageTypeSelector.SetCurSel(0);
+    itsMessageTypeSelector.SetCurSel(0);
     UpdateData(FALSE);
 }
 
@@ -77,8 +73,5 @@ void CFmiWarningMessageSymbolOptionsDlg::StoreMessageTypeInfoFromControls(HakeLe
     theMessageTypeInfo.setShow(fMessageTypeInfoShow == TRUE);
     theMessageTypeInfo.setMessageCategory(itsMessageTypeInfoCategoryId);
     theMessageTypeInfo.setMessageCategoryName(std::string(CT2A(itsMessageTypeInfoCategoryDescription)));
-    if(itsMessageTypeSelector.GetCurSel() == 0)
-        theMessageTypeInfo.setMessageType(HakeLegacySupport::kHakeMessage);
-    else
-        theMessageTypeInfo.setMessageType(HakeLegacySupport::kKahaMessage);
+    theMessageTypeInfo.setMessageType(HakeLegacySupport::kHakeMessage);
 }

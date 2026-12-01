@@ -417,8 +417,6 @@ public:
 
     bool ShowHakeMessages();
     void ShowHakeMessages(bool newValue);
-    bool ShowKaHaMessages();
-    void ShowKaHaMessages(bool newValue);
     int MinimumTimeRangeForWarningsOnMapViewsInMinutes();
     void MinimumTimeRangeForWarningsOnMapViewsInMinutes(int newValue);
 
@@ -486,9 +484,8 @@ private:
     boost::shared_ptr<CachedRegInt> mLocationFinderThreadTimeOutInMS; // Kuinka kauan maksimissaan odotetaan että Location Finder (Autocomplete toiminto SmartMetissa, x näppäin karttanäytössä) haku valmistuu, ennenkuin lopetetaan (ettei jää jumiin pitkäksi aikaa)
 
     boost::shared_ptr<CachedRegBool> mShowHakeMessages; // Näytetäänkö Warnings dialogin kautta Hake sanomia? (Hälytys keskus)
-    boost::shared_ptr<CachedRegBool> mShowKaHaMessages; // Näytetäänkö Warnings dialogin kautta KaHa sanomia? (Kansalais havaintoja)
     // Tällä voidaan säätää mikä on minimi aikaväli, mitä käytetään karttanäytöillä kun
-    // siellä näytetään joko Hake tai KaHa sanomia. Jos tämä on <= 0, käytetään karttanäytön time-steppiä.
+    // siellä näytetään Hake sanomia. Jos tämä on <= 0, käytetään karttanäytön time-steppiä.
     // Jos tämä on > 0, käytetään tämän ja karttanäytön time-stepin maksimia.
     boost::shared_ptr<CachedRegInt> mMinimumTimeRangeForWarningsOnMapViewsInMinutes;
 

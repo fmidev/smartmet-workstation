@@ -1,7 +1,6 @@
 #pragma once
 #include "HakeMessage/json.hpp"
 #include "HakeMessage/HakeMsg.h"
-#include "HakeMessage/KahaMsg.h"
 
 namespace HakeMessage
 {

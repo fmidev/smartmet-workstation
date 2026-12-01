@@ -1154,31 +1154,6 @@ namespace
 		,itsAirplaneCrashSign(nullptr)
 		,itsSmokeObservation(nullptr)
         ,itsUnknownHakeMessageType(nullptr)
-        ,itsKahaNoRain(nullptr)
-        ,itsKahaHail(nullptr)
-        ,itsKahaRain(nullptr)
-        ,itsKahaTornado(nullptr)
-        ,itsKahaFlood(nullptr)
-        ,itsKahaWindDamage(nullptr)
-        ,itsKahaThunder(nullptr)
-        ,itsKahaIceThickness(nullptr)
-        ,itsKahaIcingRain(nullptr)
-        ,itsKahaPedestrianSlippery1(nullptr)
-        ,itsKahaSnowDepth(nullptr)
-        ,itsKahaSnow1(nullptr)
-        ,itsKahaSnow2(nullptr)
-        ,itsKahaSnow3(nullptr)
-        ,itsKahaHails(nullptr)
-        ,itsKahaSleet1(nullptr)
-        ,itsKahaSleet2(nullptr)
-        ,itsKahaSleet3(nullptr)
-        ,itsKahaRain1(nullptr)
-        ,itsKahaRain2(nullptr)
-        ,itsKahaRain3(nullptr)
-        ,itsKahaRoadSlippery(nullptr)
-        ,itsKahaFog(nullptr)
-        ,itsKahaWaterTemperature(nullptr)
-        ,itsUnknownKaHaMessageType(nullptr)
         ,itsIconSizeInMM_x(9.8)
 		,itsIconSizeInMM_y(9.8)
         ,fInitialized(false)
@@ -1206,32 +1181,6 @@ namespace
 			itsAirplaneCrashSign = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "airplanewarningsign.png");
 			itsSmokeObservation = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "smoke_obs.png");
             itsUnknownHakeMessageType = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "question_mark_hake_32x32.png");
-
-            itsKahaNoRain = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-ei-sadetta.png");
-            itsKahaHail = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-rakeet.png");
-            itsKahaRain = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-sadetta.png");
-            itsKahaTornado = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-trombi.png");
-            itsKahaFlood = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-tulva.png");
-            itsKahaWindDamage = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-tuulivahinko.png");
-            itsKahaThunder = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-ukkoshavainto.png");
-            itsKahaIceThickness = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-jaan-paksuus.png");
-            itsKahaIcingRain = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-jaatavasade.png");
-            itsKahaPedestrianSlippery1 = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-jalankulkuliukkaus-1.png");
-            itsKahaSnowDepth = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-lumensyvyys.png");
-            itsKahaSnow1 = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-lumisade-1.png");
-            itsKahaSnow2 = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-lumisade-2.png");
-            itsKahaSnow3 = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-lumisade-3.png");
-            itsKahaHails = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-rakeet.png");
-            itsKahaSleet1 = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-rantasade-1.png");
-            itsKahaSleet2 = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-rantasade-2.png");
-            itsKahaSleet3 = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-rantasade-3.png");
-            itsKahaRain1 = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-vesisade-1.png");
-            itsKahaRain2 = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-vesisade-2.png");
-            itsKahaRain3 = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-vesisade-3.png");
-            itsKahaRoadSlippery = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-tieliikennehairio.png");
-            itsKahaFog = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-sumu.png");
-            itsKahaWaterTemperature = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/icon-vedenlampotila.png");
-            itsUnknownKaHaMessageType = CtrlView::CreateBitmapFromFile(itsBitmapFolder, "KaHa-icons/question_mark_kaha_32x32.png");
         }
 
 		std::string itsBitmapFolder;
@@ -1253,35 +1202,6 @@ namespace
         Gdiplus::Bitmap *itsAirplaneCrashSign; // lento onnettomuus varoitus kyltti
 		Gdiplus::Bitmap* itsSmokeObservation; // savuhavainto symboli
         Gdiplus::Bitmap *itsUnknownHakeMessageType; // tuntematon sanoma id, jolloin merkiksi punainen kysymerkki pallo
-
-        // New Kaha icons (citizen observations)
-        Gdiplus::Bitmap *itsKahaNoRain;
-        Gdiplus::Bitmap *itsKahaHail;
-        Gdiplus::Bitmap *itsKahaRain;
-        Gdiplus::Bitmap *itsKahaTornado;
-        Gdiplus::Bitmap *itsKahaFlood;
-        Gdiplus::Bitmap *itsKahaWindDamage;
-        Gdiplus::Bitmap *itsKahaThunder;
-
-        Gdiplus::Bitmap *itsKahaIceThickness;
-        Gdiplus::Bitmap *itsKahaIcingRain;
-        Gdiplus::Bitmap *itsKahaPedestrianSlippery1;
-        Gdiplus::Bitmap *itsKahaSnowDepth;
-        Gdiplus::Bitmap *itsKahaSnow1;
-        Gdiplus::Bitmap *itsKahaSnow2;
-        Gdiplus::Bitmap *itsKahaSnow3;
-        Gdiplus::Bitmap *itsKahaHails;
-        Gdiplus::Bitmap *itsKahaSleet1;
-        Gdiplus::Bitmap *itsKahaSleet2;
-        Gdiplus::Bitmap *itsKahaSleet3;
-        Gdiplus::Bitmap *itsKahaRain1;
-        Gdiplus::Bitmap *itsKahaRain2;
-        Gdiplus::Bitmap *itsKahaRain3;
-        Gdiplus::Bitmap *itsKahaRoadSlippery;
-        Gdiplus::Bitmap *itsKahaFog;
-        Gdiplus::Bitmap *itsKahaWaterTemperature;
-
-        Gdiplus::Bitmap *itsUnknownKaHaMessageType; // tuntematon sanoma id, jolloin merkiksi sininen kysymysmerkki
 
         double itsIconSizeInMM_x; // t‰m‰ on haluttujen 16 x 16 pix ikonien koko printatessa
 		double itsIconSizeInMM_y;
@@ -1329,7 +1249,6 @@ void NFmiStationViewHandler::GetShownMessages()
 {
 #ifndef DISABLE_CPPRESTSDK
     itsShownHakeMessages.clear();
-    itsShownKaHaMessages.clear();
 
     boost::shared_ptr<NFmiArea> zoomedArea = itsCtrlViewDocumentInterface->GetMapHandlerInterface(itsMapViewDescTopIndex)->Area();
     int timeStepForMessagesInMinutes = itsCtrlViewDocumentInterface->GetTimeRangeForWarningMessagesOnMapViewInMinutes();
@@ -1337,13 +1256,10 @@ void NFmiStationViewHandler::GetShownMessages()
 
     if(itsCtrlViewDocumentInterface->ApplicationWinRegistry().ShowHakeMessages())
         itsShownHakeMessages = itsCtrlViewDocumentInterface->WarningCenterSystem().getHakeMessages(startTime, itsTime, *zoomedArea);
-    if(itsCtrlViewDocumentInterface->ApplicationWinRegistry().ShowKaHaMessages())
-        itsShownKaHaMessages = itsCtrlViewDocumentInterface->WarningCenterSystem().getKahaMessages(startTime, itsTime, *zoomedArea);
 #endif // DISABLE_CPPRESTSDK
 }
 
 const NFmiColor gDefaultHakeFillColor(1, 0, 0);
-const NFmiColor gDefaultKaHaFillColor(0, 0, 1);
 
 void NFmiStationViewHandler::DrawHALYMessageMarkers(void)
 {
@@ -1354,18 +1270,17 @@ void NFmiStationViewHandler::DrawHALYMessageMarkers(void)
         GetShownMessages();
 
         ToolBoxStateRestorer toolBoxStateRestorer(*itsToolBox, itsToolBox->GetTextAlignment(), true, &itsRect);
-        ShowWarningMessages(itsShownHakeMessages, true);
-        ShowWarningMessages(itsShownKaHaMessages, false);
+        ShowWarningMessages(itsShownHakeMessages);
     }
 #endif // DISABLE_CPPRESTSDK
 }
 
 #ifndef DISABLE_CPPRESTSDK
-void NFmiStationViewHandler::ShowWarningMessages(const std::vector<HakeMessage::HakeMsg> &messages, bool isHakeMessage)
+void NFmiStationViewHandler::ShowWarningMessages(const std::vector<HakeMessage::HakeMsg> &messages)
 {
     for(const auto &message : messages)
     {
-        DrawWantedWarningIcon(message, isHakeMessage);
+        DrawWantedWarningIcon(message);
     }
 }
 
@@ -1538,160 +1453,12 @@ void NFmiStationViewHandler::DrawHakeMessageIcon(const HakeMessage::HakeMsg &the
     }
 }
 
-void NFmiStationViewHandler::DrawKaHaMessageIcon(const HakeMessage::HakeMsg &theWarningMessage, const NFmiPoint &latlon)
-{
-    switch(theWarningMessage.Category())
-    {
-    case 1:
-    { // tuuli vahinko
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaWindDamage, 0.85f, 0.85);
-        break;
-    }
-    case 2:
-    { // tulva
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaFlood, 0.85f, 0.85);
-        break;
-    }
-    case 3:
-    { // rakeita
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaHail, 0.85f, 0.85);
-        break;
-    }
-    case 4:
-    { // trombi
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaTornado, 0.85f, 0.85);
-        break;
-    }
-    case 5:
-    { // sadetta/ei sadetta. P‰‰tett‰v‰ kumpi symboli n‰ytet‰‰n.
-        std::size_t found = theWarningMessage.TotalMessageStr().find("Ei sadetta");
-        if(found != std::string::npos)
-        {
-            DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaNoRain, 0.85f, 0.85);
-        }
-        else
-        {
-            DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaRain, 0.85f, 0.85);
-        }
-        break;
-    }
-    case 6:
-    { // ukkosta
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaThunder, 0.85f, 0.85);
-        break;
-    }
-    case 7:
-    { // J‰‰npaksuus
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaIceThickness, 0.85f, 0.85);
-        break;
-    }
-    case 8:
-    { // Jalankulkuliukkaus
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaPedestrianSlippery1, 0.85f, 0.85);
-        break;
-    }
-    case 9:
-    { // S‰‰n aiheuttama tieliikenneh‰iriˆ
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaRoadSlippery, 0.85f, 0.85);
-        break;
-    }
-    case 10:
-    { // Lumensyvyys
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaSnowDepth, 0.85f, 0.85);
-        break;
-    }
-    case 12:
-    { // Sumu
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaFog, 0.85f, 0.85);
-        break;
-    }
-    case 13:
-    { // Veden pintal‰mpˆtila
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaWaterTemperature, 0.85f, 0.85);
-        break;
-    }
-    case 1100:
-    { // ei sadetta.
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaNoRain, 0.85f, 0.85);
-        break;
-    }
-    // vesisateet 1121-1123
-    case 1121:
-    { // heikkoa vesi sadetta
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaRain1, 0.85f, 0.85);
-        break;
-    }
-    case 1122:
-    { // kohtalaista vesi sadetta
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaRain2, 0.85f, 0.85);
-        break;
-    }
-    case 1123:
-    { // voimakasta vesi sadetta
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaRain3, 0.85f, 0.85);
-        break;
-    }
-    // r‰nt‰sateet 1131-1133
-    case 1131:
-    { // heikkoa r‰nt‰ sadetta
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaSleet1, 0.85f, 0.85);
-        break;
-    }
-    case 1132:
-    { // kohtalaista r‰nt‰ sadetta
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaSleet2, 0.85f, 0.85);
-        break;
-    }
-    case 1133:
-    { // voimakasta r‰nt‰ sadetta
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaSleet3, 0.85f, 0.85);
-        break;
-    }
-    // lumisateet 1141-1143
-    case 1141:
-    { // heikkoa lumi sadetta
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaSnow1, 0.85f, 0.85);
-        break;
-    }
-    case 1142:
-    { // kohtalaista lumi sadetta
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaSnow2, 0.85f, 0.85);
-        break;
-    }
-    case 1143:
-    { // voimakasta lumi sadetta
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaSnow3, 0.85f, 0.85);
-        break;
-    }
-    // j‰‰t‰v‰t sateet 1151-1153
-    case 1151:
-    case 1152:
-    case 1153:
-    { // j‰‰t‰v‰‰ sadetta
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsKahaIcingRain, 0.85f, 0.85);
-        break;
-    }
-    default:
-    {
-        DrawWarningIcon(latlon, gAnimationButtonImageHolder.itsUnknownKaHaMessageType, 0.85f, 0.85);
-        break;
-    }
-    }
-}
-
 // piirret‰‰n varoitukseen liittyv‰ symboli halutulla tavalla, jos kyseiseen varoitukseen liittyy joku m‰‰r‰tty symboli.
 // jos mit‰‰n ei piirret‰, palauttaa false merkiksi ett‰ piirto on teht‰v‰ vanhalla tavalla.
-void NFmiStationViewHandler::DrawWantedWarningIcon(const HakeMessage::HakeMsg &theWarningMessage, bool isHakeMessage)
+void NFmiStationViewHandler::DrawWantedWarningIcon(const HakeMessage::HakeMsg &theWarningMessage)
 {
 	NFmiPoint latlon = theWarningMessage.LatlonPoint();
-    if(isHakeMessage)
-    {
-        DrawHakeMessageIcon(theWarningMessage, latlon);
-    }
-    else
-    {
-        DrawKaHaMessageIcon(theWarningMessage, latlon);
-    }
+    DrawHakeMessageIcon(theWarningMessage, latlon);
 }
 #endif // DISABLE_CPPRESTSDK
 
@@ -4667,7 +4434,7 @@ std::string NFmiStationViewHandler::ComposeToolTipText(const NFmiPoint& theRelat
 			// Otetaan viimeisin rivinvaihto pois, tulevat tekstinlis‰ys funktiot lis‰‰v‰t tavittaessa alkuun rivinvaihdon
 			str.pop_back();
 		}
-		str += ComposeWarningMessageToolTipText();
+		str += ComposeWarningMessageToolTipText(itsViewList->NumberOfItems() > 0);
 		str += ComposeSilamLocationsToolTipText();
 		// Lopuksi viel‰ mahdollinen kartta overlay layer teksti
 		str += ComposeMapLayerToolTipText(false);
@@ -4702,40 +4469,6 @@ void AddLeadingZero(std::string& s)
     {
         s = "0" + s;
     }
-}
-
-std::string KahaUTCTime(const HakeMessage::HakeMsg &msg)
-{
-    std::string str;
-
-    str += "UTC Aika: ";
-    std::string hours = std::to_string(msg.StartTime().GetHour());
-    AddLeadingZero(hours);
-    std::string mins = std::to_string(msg.StartTime().GetMin());
-    AddLeadingZero(mins);
-    std::string secs = std::to_string(msg.StartTime().GetSec());
-    AddLeadingZero(secs);
-    str += hours + ":" + mins + ":" + secs;
-
-    return str;
-}
-
-static std::string KahaToolTipText(const HakeMessage::HakeMsg &msg)
-{
-    std::string str;
-    std::string tempStr;
-    std::stringstream strStream;
-
-    //Phenomenon
-    str = msg.MessageStr() + "\n";
-
-    // Category id
-    str += "Kategoria id: " + std::to_string(msg.Category()) + "\n";
-
-    //UTC time
-    str += KahaUTCTime(msg) + "\n";
-
-    return str;
 }
 
 // Xml pohjaisessa sanomassa pit‰‰ eri kokonaisviesti jakaa xml-node riveihin, 
@@ -4777,23 +4510,16 @@ static std::string MakeMessageHeader(std::string&& typeName)
     return message;
 }
 
-static std::string GetFinalWarningMessageForTooltip(double minDistHake, double minDistKaha, const HakeMessage::HakeMsg &hakeMessage, const HakeMessage::HakeMsg &kahaMessage)
+static std::string GetFinalWarningMessageForTooltip(const HakeMessage::HakeMsg &hakeMessage, bool addSeparator)
 {
-    //Treat Hake and KaHa messages differently
-    if(!(hakeMessage == HakeMessage::HakeMsg::unInitialized) || !(kahaMessage == HakeMessage::HakeMsg::unInitialized))
+    if(!(hakeMessage == HakeMessage::HakeMsg::unInitialized))
     {
         std::string message;
-        message += "\n<hr color=red>\n";
-        if(minDistHake < minDistKaha)
-        {
-            message += ::MakeMessageHeader("Hake");
-            message += ::HakeToolTipText(hakeMessage);
-        }
-        else
-        {
-            message += ::MakeMessageHeader("KaHa");
-            message += ::KahaToolTipText(kahaMessage);
-        }
+        // Separator is needed only if there is some other data text above this message text
+        if(addSeparator)
+            message += "\n<hr color=red>\n";
+        message += ::MakeMessageHeader("Hake");
+        message += ::HakeToolTipText(hakeMessage);
         return message;
     }
     return "";
@@ -4801,7 +4527,7 @@ static std::string GetFinalWarningMessageForTooltip(double minDistHake, double m
 
 #endif // DISABLE_CPPRESTSDK
 
-std::string NFmiStationViewHandler::ComposeWarningMessageToolTipText(void)
+std::string NFmiStationViewHandler::ComposeWarningMessageToolTipText(bool addSeparator)
 {
 #ifndef DISABLE_CPPRESTSDK
     if(ShowWarningMessages())
@@ -4809,13 +4535,10 @@ std::string NFmiStationViewHandler::ComposeWarningMessageToolTipText(void)
         GetShownMessages();
         NFmiLocation wantedLocation(itsCtrlViewDocumentInterface->ToolTipLatLonPoint());
 		double minDistHake = 9999999999;
-        double minDistKaha = 9999999999;
         HakeMessage::HakeMsg hakeMessage = HakeMessage::HakeMsg::unInitialized;
-        HakeMessage::HakeMsg kahaMessage = HakeMessage::HakeMsg::unInitialized;
         GetMinimumDistanceMessage(itsShownHakeMessages, wantedLocation, hakeMessage, minDistHake);
-        GetMinimumDistanceMessage(itsShownKaHaMessages, wantedLocation, kahaMessage, minDistKaha);
         
-        return ::GetFinalWarningMessageForTooltip(minDistHake, minDistKaha, hakeMessage, kahaMessage);
+        return ::GetFinalWarningMessageForTooltip(hakeMessage, addSeparator);
 	}
 #endif // DISABLE_CPPRESTSDK
 	return "";

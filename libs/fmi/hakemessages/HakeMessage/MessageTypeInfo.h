@@ -8,8 +8,8 @@ namespace HakeLegacySupport
     enum MessageType
     {
         kNoMessage = 0,
-        kHakeMessage = 1, // "Halytyskeskus" warnings
-        kKahaMessage = 2 // "Kansalaishavainnot" messages
+        kHakeMessage = 1 // "Halytyskeskus" warnings
+        // Value 2 was used for discontinued KaHa (citizen observations) messages. It can still be found in old configurations and is ignored when read.
     };
 
     // Tämä erottaa yhden MessageTypeInfo:n stringiksi muutettuja sisäisiä kenttiä

@@ -6,7 +6,6 @@
 #include "afxwin.h"
 #include "NFmiViewPosRegistryInfo.h"
 #include "HakeMessage/HakeMsg.h"
-#include "HakeMessage/KahaMsg.h"
 
 class SmartMetDocumentInterface;
 
@@ -132,7 +131,7 @@ private:
 	void FillGridWithWarningMessages(bool &fFirstTime, int theFixedRowCount, int theFixedColumnCount, const NFmiMetTime &theTime, int totalMessageCount);
 	int CountShownMessages(void);
     void GetShownMessages();
-    void FillGridWithWarningMessages(const std::vector<HakeMessage::HakeMsg> &messages, bool isHakeMessage, bool &fFirstTime, const NFmiMetTime &theTime, int &currentRowCounter);
+    void FillGridWithWarningMessages(const std::vector<HakeMessage::HakeMsg> &messages, bool &fFirstTime, const NFmiMetTime &theTime, int &currentRowCounter);
     void ForceMainMapViewUpdate(const std::string &reasonForUpdate);
 
 	NFmiWarningCenterGridCtrl itsGridCtrl;
@@ -170,13 +169,10 @@ public:
     afx_msg void OnBnClickedCheckShowAllMessages();
     afx_msg void OnBnClickedButtonWarningCenterRefreshMessages();
     afx_msg void OnBnClickedCheckShowHakeMessages();
-    afx_msg void OnBnClickedCheckShowKahaMessages();
     afx_msg void OnEnChangeEditMinimumTimeStepInMinutes();
 private:
 	BOOL fShowAllMessages;
     BOOL fShowHakeMessages;
-    BOOL fShowKaHaMessages;
     std::vector<HakeMessage::HakeMsg> itsShownHakeMessages;
-    std::vector<HakeMessage::KahaMsg> itsShownKaHaMessages;
     int itsMinimumTimeRangeForWarningsOnMapViewsInMinutes;
 };

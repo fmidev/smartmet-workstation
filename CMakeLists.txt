@@ -29,7 +29,7 @@ set(CMAKE_CXX_EXTENSIONS ON)
 # 3. Run cmake script smartmet-workstation/scripts/cmake/cmake_msvc_build.sh
 # 4. Open smartmet-workstation_msvc/SmartMet.sln in Visual C++ and do full build
 option(DISABLE_CPPRESTSDK "Is CppRestSdk used in build" OFF)
-# This will affect WMS maps and data image functions and also HAKE/KaHA messages.
+# This will affect WMS maps and data image functions and also HAKE messages.
 
 if(DISABLE_CPPRESTSDK)
 add_definitions(-DDISABLE_CPPRESTSDK)

@@ -109,7 +109,7 @@ Build all the library binaries with the same Visual C++ compiler (VC++ 2015 or n
  - To disable Toolmaster set option DISABLE_EXTREME_TOOLKITPRO from smartmet-workstation\CMakeLists.txt to OFF (default is ON).
 8. CppRestSdk
  - Used version 1.61.0 or newer
- - Not using this will disable WMS support and certain Finnish data message support (HAKE and KaHa).
+ - Not using this will disable WMS support and certain Finnish data message support (HAKE).
  - Go to https://github.com/Microsoft/cpprestsdk and look for help to install package to windows or build it your self.
  - To disable Toolmaster set option DISABLE_CPPRESTSDK from smartmet-workstation\CMakeLists.txt to OFF (default is ON).
 

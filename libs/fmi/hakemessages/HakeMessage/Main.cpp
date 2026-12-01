@@ -36,34 +36,6 @@ namespace
         return msgs;
     }
 
-    std::string timePointToString(const std::chrono::system_clock::time_point &timePoint, const std::string &timeFormat)
-    {
-        auto time_t1 = std::chrono::system_clock::to_time_t(timePoint);
-        std::stringstream out;
-#pragma warning(push)
-#pragma warning(disable:4996)
-        out << std::put_time(std::gmtime(&time_t1), timeFormat.data());
-#pragma warning(pop)
-        return out.str();
-    }
-
-    // This is wanted tiem range string made here:
-    // "?starttime=2017-06-20 00:00&endtime=2017-06-21 00:00"
-    std::string makeKahaTimeRangeString(int hourRange)
-    {
-        // Had to add space between day and hour using url encoded character %20 which has to be given to 
-        // std::put_time function (which uses it finally) with %-escape character. So space between day and hour is %%20.
-        const std::string timeFormat = "%Y-%m-%d%%20%H:%M";
-        auto currentTime = std::chrono::system_clock::now();
-        auto startTime = currentTime;
-        startTime -= std::chrono::hours(hourRange);
-        std::string timeRangeString = "&starttime=";
-        timeRangeString += ::timePointToString(startTime, timeFormat);
-        timeRangeString += "&endtime=";
-        timeRangeString += ::timePointToString(currentTime, timeFormat);
-        return timeRangeString;
-    }
-
     void makeMessageRelatedErrorLog(const std::string &baseMessage, std::exception &e, CatLog::Severity severity)
     {
         std::string logMessage = baseMessage;
@@ -96,7 +68,6 @@ namespace HakeMessage
     {
         bManager_ = std::make_shared<cppback::BackgroundManager>();
         client_ = std::make_shared<Web::CppRestClient>(bManager_);
-        kahaMessages_ = std::make_unique<KahaMessages>(client_);
         hakeMessages_ = std::make_unique<HakeMessages>();
         io_ = std::make_unique<Io>(bManager_);
         queryDataMaker_ = std::make_unique<QueryDataMaker>(bManager_);
@@ -107,7 +78,6 @@ namespace HakeMessage
         logger_ = nullptr;
 
         hakeData_ = nullptr;
-        kahaData_ = nullptr;
     }
 
     void Main::initialize(const std::string& usedAbsoluteBaseDirectory)
@@ -189,11 +159,6 @@ namespace HakeMessage
         return ::filterMessages(hakeMessages_->peekMessages(), startTime, endTime, area, *legacyData_);
     }
 
-    std::vector<KahaMsg> Main::getKahaMessages(const NFmiMetTime &startTime, const NFmiMetTime &endTime, const NFmiArea &area) const
-    {
-        return ::filterMessages(kahaMessages_->peekMessages(), startTime, endTime, area, *legacyData_);
-    }
-
     void Main::goToWorkAfter(std::chrono::milliseconds delay)
     {
         bManager_->addTask([&, delay, bManager = bManager_]
@@ -208,7 +173,6 @@ namespace HakeMessage
                 if(!pauseWorking_)
                 {
                     handleHakeMessages(configurer_->maxNumberOfMessagesReadAtOnce);
-                    handleKahaMessages();
                 }
                 if(firstRound)
                 {
@@ -241,22 +205,6 @@ namespace HakeMessage
         if(hakeMessages_->getSize() != messagesInitSize)
         {
             createHakeQueryData();
-        }
-    }
-
-    void Main::handleKahaMessages()
-    {
-        auto messagesInitSize = kahaMessages_->getSize();
-        size_t messagesRead = handleKahaJson();
-
-        if(messagesRead > 0)
-            ::makeMessageReadLogMessage("KaHa messages read", messagesRead);
-        else
-            ::makeNoMessagesReadTraceLogMessage("No more KaHa messages to read");
-
-        if(kahaMessages_->getSize() != messagesInitSize)
-        {
-            createKahaQueryData();
         }
     }
 
@@ -301,41 +249,6 @@ namespace HakeMessage
         return jsonMsgs.size();
     }
 
-    size_t Main::handleKahaJson()
-    {
-        try
-        {
-            std::string kahaRequestString = "/mobile/interfaces/crowd/map.php?smartmet=1&version=2.3.7";
-            kahaRequestString += ::makeKahaTimeRangeString(7 * 24);
-            auto jsonFut = client_->queryFor("https://m.fmi.fi", kahaRequestString, 30);
-
-            jsonFut.wait();
-
-            auto json = nlohmann::json::parse(jsonFut.get());
-
-            auto jsons = json["observations"]["features"];
-            auto checker = cppback::LoopSignalChecker(jsons.size() / 10, "kahaMessageFetch");
-            for(const auto &json : jsons)
-            {
-                checker.check(*bManager_);
-                try
-                {
-                    kahaMessages_->addMessage(MsgParser::parseJsonToKahaMessage(json.dump(4)));
-                }
-                catch(std::exception &e)
-                {
-                    // Ei viitti laittaa näihin korkeata severity tasoa, koska virheellisiä viestejä on aika paljon
-                    ::makeMessageRelatedErrorLog("KaHa type message parsing failed", e, CatLog::Severity::Debug);
-                }
-            }
-            return jsons.size();
-        }
-        catch(const std::exception&)
-        {
-            return 0;
-        }
-    }
-
     void Main::doUpdateApplicationCallback()
     {
         if(updateApplicationCallback_)
@@ -363,33 +276,9 @@ namespace HakeMessage
         });
     }
 
-    void Main::createKahaQueryData()
-    {
-        bManager_->addTask([&] {
-            auto msgs = kahaMessages_->peekMessages();
-            if(msgs.empty())
-                return;
-            try
-            {
-                auto kahaProducer = NFmiProducer{ kFmiKaHaMessages, "KaHa" };
-            kahaData_ = queryDataMaker_->createQueryDataFrom(msgs, kahaProducer);
-            doUpdateApplicationCallback();
-            }
-            catch(std::exception &e)
-            {
-                ::makeMessageRelatedErrorLog("KaHa based queryData generation failed", e, CatLog::Severity::Warning);
-            }
-        });
-    }
-
     std::unique_ptr<NFmiQueryData> Main::getHakeQueryData()
     {
         return std::move(hakeData_);
-    }
-
-    std::unique_ptr<NFmiQueryData> Main::getKahaQueryData()
-    {
-        return std::move(kahaData_);
     }
 
     bool Main::isDead(std::chrono::milliseconds wait)

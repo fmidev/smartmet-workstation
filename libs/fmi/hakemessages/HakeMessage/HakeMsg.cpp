@@ -2,10 +2,45 @@
 #include "NFmiMetTime.h"
 #include "NFmiPoint.h"
 
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>
+
 using namespace std;
 
 namespace
 {
+    // Tooltip texts are in local 8-bit code page, but the text fields in the Hake messages can be in UTF-8.
+    // If given string is valid UTF-8 and has non-ascii characters, it is converted to local code page, otherwise it's returned as is.
+    std::string ConvertPossibleUtf8ToLocalCodePage(const std::string& str)
+    {
+        if(str.empty())
+            return str;
+        bool hasNonAscii = false;
+        for(unsigned char ch : str)
+        {
+            if(ch >= 0x80)
+            {
+                hasNonAscii = true;
+                break;
+            }
+        }
+        if(!hasNonAscii)
+            return str;
+
+        int wideSize = ::MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, str.c_str(), static_cast<int>(str.size()), nullptr, 0);
+        if(wideSize <= 0)
+            return str; // Not valid UTF-8, so it is already in local code page
+        std::wstring wideStr(wideSize, L'\0');
+        ::MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, str.c_str(), static_cast<int>(str.size()), &wideStr[0], wideSize);
+        int localSize = ::WideCharToMultiByte(CP_ACP, 0, wideStr.c_str(), wideSize, nullptr, 0, nullptr, nullptr);
+        if(localSize <= 0)
+            return str;
+        std::string localStr(localSize, '\0');
+        ::WideCharToMultiByte(CP_ACP, 0, wideStr.c_str(), wideSize, &localStr[0], localSize, nullptr, nullptr);
+        return localStr;
+    }
+
     std::string MakeLatlonString(const NFmiPoint& latlon)
     {
         std::stringstream out;
@@ -187,11 +222,11 @@ namespace HakeMessage
         messageString += "\n";
         messageString += "Koordinaatit: " + ::MakeLatlonString(itsLatlonPoint);
         messageString += "\n";
-        messageString += "(" + itsCountyStr + ", " + itsAddress + ")";
+        messageString += "(" + ::ConvertPossibleUtf8ToLocalCodePage(itsCountyStr) + ", " + ::ConvertPossibleUtf8ToLocalCodePage(itsAddress) + ")";
         messageString += "\n";
         messageString += "Kategoria id: " + std::to_string(itsCategory);
         messageString += "\n";
-        messageString += "Tyyppi: " + itsTypeStr;
+        messageString += "Tyyppi: " + ::ConvertPossibleUtf8ToLocalCodePage(itsTypeStr);
 
         return messageString;
     }

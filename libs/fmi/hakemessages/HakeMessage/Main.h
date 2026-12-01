@@ -3,7 +3,6 @@
 
 #include "HakeSystemConfigurations.h"
 #include "HakeMessage/HakeMessages.h"
-#include "HakeMessage/KahaMessages.h"
 #include "HakeMessage/Configurer.h"
 #include "HakeMessage/Logger.h"
 #include "HakeMessage/Io.h"
@@ -30,9 +29,7 @@ namespace HakeMessage
         std::unique_ptr<QueryDataMaker> queryDataMaker_;
 
         std::unique_ptr<HakeMessages> hakeMessages_;
-        std::unique_ptr<KahaMessages> kahaMessages_;
         std::unique_ptr<NFmiQueryData> hakeData_;
-        std::unique_ptr<NFmiQueryData> kahaData_;
         std::unique_ptr<Configurer> configurer_;
         std::unique_ptr<Configurer> originalConfigurer_;
 
@@ -53,12 +50,9 @@ namespace HakeMessage
         void setUpdateApplicationCallback(std::function<void()> updateApplicationCallback);
 
         std::vector<HakeMsg> getHakeMessages(const NFmiMetTime &startTime, const NFmiMetTime &endTime, const NFmiArea &area) const;
-        std::vector<KahaMsg> getKahaMessages(const NFmiMetTime &startTime, const NFmiMetTime &endTime, const NFmiArea &area) const;
 
         void createHakeQueryData();
-        void createKahaQueryData();
         std::unique_ptr<NFmiQueryData> getHakeQueryData();
-        std::unique_ptr<NFmiQueryData> getKahaQueryData();
 
         void kill();
         bool isDead(std::chrono::milliseconds wait);
@@ -70,10 +64,8 @@ namespace HakeMessage
         void wakeUpWorker();
     private:
         void handleHakeMessages(unsigned int maxNumberOfMessagesToRead);
-        void handleKahaMessages();
         size_t handleHakeJson(unsigned int maxNumberOfMessagesToRead);
         size_t handleHakeXml(unsigned int maxNumberOfMessagesToRead);
-        size_t handleKahaJson();
         void doUpdateApplicationCallback();
         void doCaseStudyModeChangePreparations();
     };

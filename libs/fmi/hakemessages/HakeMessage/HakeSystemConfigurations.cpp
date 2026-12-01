@@ -41,7 +41,9 @@ namespace
             {
                 HakeLegacySupport::MessageTypeInfo messageTypeInfo;
                 messageTypeInfo.from_string(messageString);
-                messageTypeInfos.push_back(messageTypeInfo);
+                // Ignore message types that are no longer supported (e.g. discontinued KaHa messages, type 2)
+                if(messageTypeInfo.messageType() == HakeLegacySupport::kHakeMessage)
+                    messageTypeInfos.push_back(messageTypeInfo);
             }
         }
 
